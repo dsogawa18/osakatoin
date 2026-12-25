@@ -1,0 +1,543 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>場合の数と順列 類題</title>
+<style>
+:root{--ink:#1f2328;--sub:#59636e;--line:#d0d7de;--bg:#f6f8fa;--accent:#0b5cad;--card:#fff}
+*{box-sizing:border-box}
+body{margin:0;font-family:"Hiragino Kaku Gothic ProN","Hiragino Sans","Yu Gothic","Meiryo",sans-serif;color:var(--ink);background:var(--bg);line-height:1.8;font-size:16px}
+header{background:var(--accent);color:#fff;padding:18px 16px}
+header h1{margin:0;font-size:1.25rem}
+header p{margin:6px 0 0;font-size:.9rem;opacity:.95}
+main{max-width:760px;margin:0 auto;padding:12px 12px 60px}
+nav{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px 14px;margin:12px 0}
+nav h2{font-size:1rem;margin:0 0 6px}
+nav ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr;gap:2px}
+nav a{display:block;padding:7px 4px;color:var(--accent);text-decoration:none;border-bottom:1px solid #eef1f4}
+nav a b{display:inline-block;min-width:3.2em}
+section{scroll-margin-top:8px;margin-top:26px}
+section>h2{font-size:1.1rem;margin:0 0 4px;padding:8px 12px;background:#e7f0fa;border-left:6px solid var(--accent);border-radius:4px}
+section>h2 span{display:inline-block;background:var(--accent);color:#fff;border-radius:4px;padding:0 8px;margin-right:8px}
+.q{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px 14px;margin:10px 0}
+.q .no{font-weight:bold;color:var(--accent);margin-right:6px}
+.q ol{margin:6px 0 0;padding-left:.6em;list-style:none;counter-reset:c}
+.q ol li{counter-increment:c;padding-left:2em;text-indent:-2em}
+.q ol li::before{content:"(" counter(c) ") "}
+.q ol li{margin:2px 0}
+details{margin-top:10px;border-top:1px dashed var(--line);padding-top:8px}
+summary{cursor:pointer;color:var(--accent);font-weight:bold;padding:4px 0}
+.ans{margin:6px 0 0;padding:0;list-style:none}
+.ans li{margin:4px 0}
+.ans b{font-size:1.05rem}
+.f{color:var(--sub);font-size:.92rem;margin-left:.6em;white-space:nowrap}
+.top{display:block;text-align:right;font-size:.9rem;margin-top:6px}
+.top a{color:var(--accent)}
+footer{color:var(--sub);font-size:.85rem;text-align:center;padding:20px 12px 40px}
+@media (min-width:600px){nav ul{grid-template-columns:1fr 1fr}}
+</style>
+</head>
+<body>
+<header>
+<h1>場合の数と順列 類題</h1>
+<p>冬休み 復習問題集 第2部の問題と同じ型の類題です。各5題。</p>
+</header>
+<main>
+<p>もっと練習したい人のためのページです。問題集の第2部の番号ごとに，同じ考え方で解ける問題を5題ずつ用意しました。まず自分で解いてから「答えを見る」を押して確かめましょう。答えの横の式は考え方の一例です。</p>
+<nav id="top"><h2>問題の番号をえらぶ</h2><ul>
+<li><a href="#2-1"><b>2-1</b> 樹形図（先に何勝かした方が優勝）</a></li>
+<li><a href="#2-2"><b>2-2</b> 約数の個数と総和</a></li>
+<li><a href="#2-3"><b>2-3</b> さいころの目（全体から引く・場合分け）</a></li>
+<li><a href="#2-4"><b>2-4</b> 各位の数の積・和</a></li>
+<li><a href="#2-5"><b>2-5</b> さいころの目の積と倍数</a></li>
+<li><a href="#2-6"><b>2-6</b> 1列に並べる（両端・続いて並ぶ・交互）</a></li>
+<li><a href="#2-7"><b>2-7</b> 1列に並べる（少なくとも一方の端・隣り合わない）</a></li>
+<li><a href="#2-8"><b>2-8</b> 1列に並べる（ちょうど2人だけが隣り合う）</a></li>
+<li><a href="#2-9"><b>2-9</b> 数字を並べて整数を作る（大きさの条件）</a></li>
+<li><a href="#2-10"><b>2-10</b> 0 をふくむ数字で整数を作る</a></li>
+<li><a href="#2-11"><b>2-11</b> 辞書式（数字）</a></li>
+<li><a href="#2-12"><b>2-12</b> 辞書式（文字）</a></li>
+<li><a href="#2-13"><b>2-13</b> 円順列（隣り合う・向かい合う）</a></li>
+<li><a href="#2-14"><b>2-14</b> 円順列（続いて並ぶ・交互）</a></li>
+<li><a href="#2-15"><b>2-15</b> じゅず順列・何人かを選んで円形に並べる</a></li>
+<li><a href="#2-16"><b>2-16</b> 立体の塗り分け</a></li>
+</ul></nav>
+<section id="2-1"><h2><span>2-1</span>樹形図（先に何勝かした方が優勝）</h2>
+<div class="q"><span class="no">類題①</span>A，B の2人が試合をくり返し，先に3勝した方を優勝とする。引き分けはない。最初の2試合が A，B の1勝1敗であったとき，そのあと優勝が決まるまでの勝ち負けの分かれ方は何通りあるか。
+<details><summary>答えを見る</summary><ul class="ans">
+<li><b>6通り</b></li>
+</ul></details></div>
+<div class="q"><span class="no">類題②</span>A，B の2人が試合をくり返し，先に3勝した方を優勝とする。引き分けはない。優勝が決まるまでの勝ち負けの分かれ方は全部で何通りあるか。
+<details><summary>答えを見る</summary><ul class="ans">
+<li><b>20通り</b></li>
+</ul></details></div>
+<div class="q"><span class="no">類題③</span>A，B の2人が試合をくり返し，先に3勝した方を優勝とする。引き分けはない。A が優勝するような勝ち負けの分かれ方は何通りあるか。
+<details><summary>答えを見る</summary><ul class="ans">
+<li><b>10通り</b></li>
+</ul></details></div>
+<div class="q"><span class="no">類題④</span>A，B の2人が試合をくり返し，先に4勝した方を優勝とする。引き分けはない。A が最初から2連勝したとき，そのあと優勝が決まるまでの勝ち負けの分かれ方は何通りあるか。
+<details><summary>答えを見る</summary><ul class="ans">
+<li><b>15通り</b></li>
+</ul></details></div>
+<div class="q"><span class="no">類題⑤</span>1枚の硬貨をくり返し投げ，表が3回出るか，裏が2回出たところでやめる。表と裏の出方は何通りあるか。
+<details><summary>答えを見る</summary><ul class="ans">
+<li><b>10通り</b></li>
+</ul></details></div>
+<span class="top"><a href="#top">番号の一覧にもどる</a></span></section>
+<section id="2-2"><h2><span>2-2</span>約数の個数と総和</h2>
+<div class="q"><span class="no">類題①</span>72 について，次のものを求めよ。
+<ol><li>正の約数の個数</li><li>正の約数の和</li><li>正の約数のうち偶数であるものの個数</li></ol>
+<details><summary>答えを見る</summary><ul class="ans">
+<li>(1) <b>12個</b><span class="f">4 × 3</span></li>
+<li>(2) <b>195</b><span class="f">(1 + 2 + 4 + 8) × (1 + 3 + 9)</span></li>
+<li>(3) <b>9個</b><span class="f">3 × 3</span></li>
+</ul></details></div>
+<div class="q"><span class="no">類題②</span>200 について，次のものを求めよ。
+<ol><li>正の約数の個数</li><li>正の約数の和</li><li>正の約数のうち偶数であるものの個数</li></ol>
+<details><summary>答えを見る</summary><ul class="ans">
+<li>(1) <b>12個</b><span class="f">4 × 3</span></li>
+<li>(2) <b>465</b><span class="f">(1 + 2 + 4 + 8) × (1 + 5 + 25)</span></li>
+<li>(3) <b>9個</b><span class="f">3 × 3</span></li>
+</ul></details></div>
+<div class="q"><span class="no">類題③</span>360 について，次のものを求めよ。
+<ol><li>正の約数の個数</li><li>正の約数の和</li><li>正の約数のうち偶数であるものの個数</li></ol>
+<details><summary>答えを見る</summary><ul class="ans">
+<li>(1) <b>24個</b><span class="f">4 × 3 × 2</span></li>
+<li>(2) <b>1170</b><span class="f">(1 + 2 + 4 + 8) × (1 + 3 + 9) × (1 + 5)</span></li>
+<li>(3) <b>18個</b><span class="f">3 × 3 × 2</span></li>
+</ul></details></div>
+<div class="q"><span class="no">類題④</span>675 について，次のものを求めよ。
+<ol><li>正の約数の個数</li><li>正の約数の和</li><li>正の約数のうち 5 の倍数であるものの個数</li></ol>
+<details><summary>答えを見る</summary><ul class="ans">
+<li>(1) <b>12個</b><span class="f">4 × 3</span></li>
+<li>(2) <b>1240</b><span class="f">(1 + 3 + 9 + 27) × (1 + 5 + 25)</span></li>
+<li>(3) <b>8個</b><span class="f">4 × 2</span></li>
+</ul></details></div>
+<div class="q"><span class="no">類題⑤</span>1000 について，次のものを求めよ。
+<ol><li>正の約数の個数</li><li>正の約数の和</li><li>正の約数のうち偶数であるものの個数</li></ol>
+<details><summary>答えを見る</summary><ul class="ans">
+<li>(1) <b>16個</b><span class="f">4 × 4</span></li>
+<li>(2) <b>2340</b><span class="f">(1 + 2 + 4 + 8) × (1 + 5 + 25 + 125)</span></li>
+<li>(3) <b>12個</b><span class="f">3 × 4</span></li>
+</ul></details></div>
+<span class="top"><a href="#top">番号の一覧にもどる</a></span></section>
+<section id="2-3"><h2><span>2-3</span>さいころの目（全体から引く・場合分け）</h2>
+<div class="q"><span class="no">類題①</span>大小2個のさいころを同時に投げるとき，次の場合は何通りあるか。
+<ol><li>2個の目が異なる場合</li><li>少なくとも一方が偶数の目になる場合</li><li>目の和が奇数になる場合</li></ol>
+<details><summary>答えを見る</summary><ul class="ans">
+<li>(1) <b>30通り</b><span class="f">6 × 5</span></li>
+<li>(2) <b>27通り</b><span class="f">36 − 3 × 3</span></li>
+<li>(3) <b>18通り</b><span class="f">3 × 3 + 3 × 3</span></li>
+</ul></details></div>
+<div class="q"><span class="no">類題②</span>大中小3個のさいころを同時に投げるとき，次の場合は何通りあるか。
+<ol><li>少なくとも1個は 6 の目が出る場合</li><li>目の積が偶数になる場合</li></ol>
+<details><summary>答えを見る</summary><ul class="ans">
+<li>(1) <b>91通り</b><span class="f">216 − 5 × 5 × 5</span></li>
+<li>(2) <b>189通り</b><span class="f">216 − 3 × 3 × 3</span></li>
+</ul></details></div>
+<div class="q"><span class="no">類題③</span>大中小3個のさいころを同時に投げるとき，次の場合は何通りあるか。
+<ol><li>目の積が 5 の倍数になる場合</li><li>目の和が偶数になる場合</li></ol>
+<details><summary>答えを見る</summary><ul class="ans">
+<li>(1) <b>91通り</b><span class="f">216 − 5 × 5 × 5</span></li>
+<li>(2) <b>108通り</b><span class="f">3 × 3 × 3 + 3 × 3 × 3 × 3</span></li>
+</ul></details></div>
+<div class="q"><span class="no">類題④</span>大中小3個のさいころを同時に投げるとき，次の場合は何通りあるか。
+<ol><li>3個の目がすべて 4 以下になる場合</li><li>いちばん大きい目がちょうど 4 になる場合</li></ol>
+<details><summary>答えを見る</summary><ul class="ans">
+<li>(1) <b>64通り</b><span class="f">4 × 4 × 4</span></li>
+<li>(2) <b>37通り</b><span class="f">4 × 4 × 4 − 3 × 3 × 3</span></li>
+</ul></details></div>
+<div class="q"><span class="no">類題⑤</span>A，B，C，D の4個のさいころを同時に投げるとき，次の場合は何通りあるか。
+<ol><li>4個の目がすべて異なる場合</li><li>少なくとも2個が同じ目になる場合</li><li>目の積が 3 の倍数になる場合</li></ol>
+<details><summary>答えを見る</summary><ul class="ans">
+<li>(1) <b>360通り</b><span class="f">6 × 5 × 4 × 3</span></li>
+<li>(2) <b>936通り</b><span class="f">1296 − 360</span></li>
+<li>(3) <b>1040通り</b><span class="f">1296 − 4 × 4 × 4 × 4</span></li>
+</ul></details></div>
+<span class="top"><a href="#top">番号の一覧にもどる</a></span></section>
+<section id="2-4"><h2><span>2-4</span>各位の数の積・和</h2>
+<div class="q"><span class="no">類題①</span>3桁の自然数のうち，各位の数の積が偶数になる自然数は何個あるか。
+<details><summary>答えを見る</summary><ul class="ans">
+<li><b>775個</b><span class="f">900 − 5 × 5 × 5</span></li>
+</ul></details></div>
+<div class="q"><span class="no">類題②</span>2桁の自然数のうち，各位の数の積が 3 の倍数になる自然数は何個あるか。
+<details><summary>答えを見る</summary><ul class="ans">
+<li><b>54個</b><span class="f">90 − 6 × 6</span></li>
+</ul></details></div>
+<div class="q"><span class="no">類題③</span>2桁の自然数のうち，各位の数の和が奇数になる自然数は何個あるか。
+<details><summary>答えを見る</summary><ul class="ans">
+<li><b>45個</b><span class="f">4 × 5 + 5 × 5</span></li>
+</ul></details></div>
+<div class="q"><span class="no">類題④</span>3桁の自然数のうち，各位の数の積が 5 の倍数になる自然数は何個あるか。
+<details><summary>答えを見る</summary><ul class="ans">
+<li><b>388個</b><span class="f">900 − 8 × 8 × 8</span></li>
+</ul></details></div>
+<div class="q"><span class="no">類題⑤</span>3桁の自然数のうち，各位の数字がすべて異なる自然数は何個あるか。また，同じ数字を2個以上ふくむ自然数は何個あるか。
+<ol><li>すべて異なる</li><li>同じ数字を2個以上ふくむ</li></ol>
+<details><summary>答えを見る</summary><ul class="ans">
+<li>(1) <b>648個</b><span class="f">9 × 9 × 8</span></li>
+<li>(2) <b>252個</b><span class="f">900 − 648</span></li>
+</ul></details></div>
+<span class="top"><a href="#top">番号の一覧にもどる</a></span></section>
+<section id="2-5"><h2><span>2-5</span>さいころの目の積と倍数</h2>
+<div class="q"><span class="no">類題①</span>大小2個のさいころを投げるとき，目の積が 4 の倍数になる場合は何通りあるか。
+<details><summary>答えを見る</summary><ul class="ans">
+<li><b>15通り</b><span class="f">36 − (3 × 3 + 2 × 3 × 2)</span></li>
+</ul></details></div>
+<div class="q"><span class="no">類題②</span>大小2個のさいころを投げるとき，目の積が 6 の倍数になる場合は何通りあるか。
+<details><summary>答えを見る</summary><ul class="ans">
+<li><b>15通り</b><span class="f">27 + 20 − 32</span></li>
+</ul></details></div>
+<div class="q"><span class="no">類題③</span>大中小3個のさいころを投げるとき，目の積が 25 の倍数になる場合は何通りあるか。
+<details><summary>答えを見る</summary><ul class="ans">
+<li><b>16通り</b><span class="f">216 − (5 × 5 × 5 + 3 × 5 × 5)</span></li>
+</ul></details></div>
+<div class="q"><span class="no">類題④</span>大中小3個のさいころを投げるとき，目の積が 12 の倍数になる場合は何通りあるか。
+<details><summary>答えを見る</summary><ul class="ans">
+<li><b>91通り</b></li>
+</ul></details></div>
+<div class="q"><span class="no">類題⑤</span>大中小3個のさいころを投げるとき，目の積が 20 の倍数になる場合は何通りあるか。
+<details><summary>答えを見る</summary><ul class="ans">
+<li><b>42通り</b></li>
+</ul></details></div>
+<span class="top"><a href="#top">番号の一覧にもどる</a></span></section>
+<section id="2-6"><h2><span>2-6</span>1列に並べる（両端・続いて並ぶ・交互）</h2>
+<div class="q"><span class="no">類題①</span>男子3人，女子3人が1列に並ぶとき，次のような並び方は何通りあるか。
+<ol><li>両端が女子である。</li><li>男子3人が続いて並ぶ。</li><li>男子と女子が交互に並ぶ。</li></ol>
+<details><summary>答えを見る</summary><ul class="ans">
+<li>(1) <b>144通り</b><span class="f">3 × 2 × 4!</span></li>
+<li>(2) <b>144通り</b><span class="f">4! × 3!</span></li>
+<li>(3) <b>72通り</b><span class="f">3! × 3! × 2</span></li>
+</ul></details></div>
+<div class="q"><span class="no">類題②</span>男子4人，女子2人が1列に並ぶとき，次のような並び方は何通りあるか。
+<ol><li>女子2人が隣り合う。</li><li>両端が男子である。</li></ol>
+<details><summary>答えを見る</summary><ul class="ans">
+<li>(1) <b>240通り</b><span class="f">5! × 2!</span></li>
+<li>(2) <b>288通り</b><span class="f">4 × 3 × 4!</span></li>
+</ul></details></div>
+<div class="q"><span class="no">類題③</span>大人2人，子ども5人が1列に並ぶとき，次のような並び方は何通りあるか。
+<ol><li>大人が両端にくる。</li><li>大人2人が隣り合う。</li></ol>
+<details><summary>答えを見る</summary><ul class="ans">
+<li>(1) <b>240通り</b><span class="f">2! × 5!</span></li>
+<li>(2) <b>1440通り</b><span class="f">6! × 2!</span></li>
+</ul></details></div>
+<div class="q"><span class="no">類題④</span>男子4人，女子4人が1列に並ぶとき，次のような並び方は何通りあるか。
+<ol><li>女子4人が続いて並ぶ。</li><li>男子と女子が交互に並ぶ。</li></ol>
+<details><summary>答えを見る</summary><ul class="ans">
+<li>(1) <b>2880通り</b><span class="f">5! × 4!</span></li>
+<li>(2) <b>1152通り</b><span class="f">4! × 4! × 2</span></li>
+</ul></details></div>
+<div class="q"><span class="no">類題⑤</span>A，B，C，D，E，F の6人が1列に並ぶとき，次のような並び方は何通りあるか。
+<ol><li>A と B が両端にくる。</li><li>A，B，C の3人が続いて並ぶ。</li><li>A が左端にこない。</li></ol>
+<details><summary>答えを見る</summary><ul class="ans">
+<li>(1) <b>48通り</b><span class="f">2! × 4!</span></li>
+<li>(2) <b>144通り</b><span class="f">4! × 3!</span></li>
+<li>(3) <b>600通り</b><span class="f">6! − 5!</span></li>
+</ul></details></div>
+<span class="top"><a href="#top">番号の一覧にもどる</a></span></section>
+<section id="2-7"><h2><span>2-7</span>1列に並べる（少なくとも一方の端・隣り合わない）</h2>
+<div class="q"><span class="no">類題①</span>男子4人，女子3人が1列に並ぶとき，次のような並び方は何通りあるか。
+<ol><li>男子4人が続いて並ぶ。</li><li>少なくとも一方の端が女子である。</li><li>どの女子も隣り合わない。</li></ol>
+<details><summary>答えを見る</summary><ul class="ans">
+<li>(1) <b>576通り</b><span class="f">4! × 4!</span></li>
+<li>(2) <b>3600通り</b><span class="f">7! − 4 × 3 × 5!</span></li>
+<li>(3) <b>1440通り</b><span class="f">4! × 5 × 4 × 3</span></li>
+</ul></details></div>
+<div class="q"><span class="no">類題②</span>男子3人，女子2人が1列に並ぶとき，次のような並び方は何通りあるか。
+<ol><li>少なくとも一方の端が男子である。</li><li>女子2人が隣り合わない。</li></ol>
+<details><summary>答えを見る</summary><ul class="ans">
+<li>(1) <b>108通り</b><span class="f">5! − 2! × 3!</span></li>
+<li>(2) <b>72通り</b><span class="f">3! × 4 × 3</span></li>
+</ul></details></div>
+<div class="q"><span class="no">類題③</span>男子6人，女子2人が1列に並ぶとき，次のような並び方は何通りあるか。
+<ol><li>女子2人が隣り合わない。</li><li>少なくとも一方の端が女子である。</li></ol>
+<details><summary>答えを見る</summary><ul class="ans">
+<li>(1) <b>30240通り</b><span class="f">6! × 7 × 6</span></li>
+<li>(2) <b>18720通り</b><span class="f">8! − 6 × 5 × 6!</span></li>
+</ul></details></div>
+<div class="q"><span class="no">類題④</span>大人2人，子ども5人が1列に並ぶとき，次のような並び方は何通りあるか。
+<ol><li>大人2人が隣り合わない。</li><li>少なくとも一方の端が大人である。</li></ol>
+<details><summary>答えを見る</summary><ul class="ans">
+<li>(1) <b>3600通り</b><span class="f">5! × 6 × 5</span></li>
+<li>(2) <b>2640通り</b><span class="f">7! − 5 × 4 × 5!</span></li>
+</ul></details></div>
+<div class="q"><span class="no">類題⑤</span>男子4人，女子4人が1列に並ぶとき，どの女子も隣り合わない並び方は何通りあるか。
+<details><summary>答えを見る</summary><ul class="ans">
+<li><b>2880通り</b><span class="f">4! × 5 × 4 × 3 × 2</span></li>
+</ul></details></div>
+<span class="top"><a href="#top">番号の一覧にもどる</a></span></section>
+<section id="2-8"><h2><span>2-8</span>1列に並べる（ちょうど2人だけが隣り合う）</h2>
+<div class="q"><span class="no">類題①</span>男子5人，女子3人が1列に並ぶとき，次のような並び方は何通りあるか。
+<ol><li>男子が両端にくる。</li><li>どの女子も隣り合わない。</li><li>女子のうち2人だけが隣り合う。</li></ol>
+<details><summary>答えを見る</summary><ul class="ans">
+<li>(1) <b>14400通り</b><span class="f">5 × 4 × 6!</span></li>
+<li>(2) <b>14400通り</b><span class="f">5! × 6 × 5 × 4</span></li>
+<li>(3) <b>21600通り</b><span class="f">5! × 3 × 2 × 6 × 5</span></li>
+</ul></details></div>
+<div class="q"><span class="no">類題②</span>男子3人，女子3人が1列に並ぶとき，次のような並び方は何通りあるか。
+<ol><li>どの男子も隣り合わない。</li><li>男子のうち2人だけが隣り合う。</li></ol>
+<details><summary>答えを見る</summary><ul class="ans">
+<li>(1) <b>144通り</b><span class="f">3! × 4 × 3 × 2</span></li>
+<li>(2) <b>432通り</b><span class="f">3! × 3 × 2 × 4 × 3</span></li>
+</ul></details></div>
+<div class="q"><span class="no">類題③</span>大人3人，子ども5人が1列に並ぶとき，次のような並び方は何通りあるか。
+<ol><li>大人3人が続いて並ぶ。</li><li>どの大人も隣り合わない。</li><li>大人のうち2人だけが隣り合う。</li></ol>
+<details><summary>答えを見る</summary><ul class="ans">
+<li>(1) <b>4320通り</b><span class="f">6! × 3!</span></li>
+<li>(2) <b>14400通り</b><span class="f">5! × 6 × 5 × 4</span></li>
+<li>(3) <b>21600通り</b><span class="f">8! − 4320 − 14400</span></li>
+</ul></details></div>
+<div class="q"><span class="no">類題④</span>男子2人，女子3人が1列に並ぶとき，次のような並び方は何通りあるか。
+<ol><li>どの女子も隣り合わない。</li><li>女子のうち2人だけが隣り合う。</li></ol>
+<details><summary>答えを見る</summary><ul class="ans">
+<li>(1) <b>12通り</b><span class="f">2! × 3!</span></li>
+<li>(2) <b>72通り</b><span class="f">2! × 3 × 2 × 3 × 2</span></li>
+</ul></details></div>
+<div class="q"><span class="no">類題⑤</span>男子4人，女子3人が1列に並ぶとき，次のような並び方は何通りあるか。
+<ol><li>女子が両端にくる。</li><li>女子3人が続いて並ぶ。</li><li>女子3人のうち，どの2人も隣り合わないか，3人とも続いて並ぶかのどちらかである。</li></ol>
+<details><summary>答えを見る</summary><ul class="ans">
+<li>(1) <b>720通り</b><span class="f">3 × 2 × 5!</span></li>
+<li>(2) <b>720通り</b><span class="f">5! × 3!</span></li>
+<li>(3) <b>2160通り</b><span class="f">1440 + 720</span></li>
+</ul></details></div>
+<span class="top"><a href="#top">番号の一覧にもどる</a></span></section>
+<section id="2-9"><h2><span>2-9</span>数字を並べて整数を作る（大きさの条件）</h2>
+<div class="q"><span class="no">類題①</span>5個の数字 1，2，3，4，5 から異なる4個を並べて4桁の自然数をつくるとき，次のような自然数は何個あるか。
+<ol><li>2300 より大きい自然数</li><li>3000 より小さい奇数</li></ol>
+<details><summary>答えを見る</summary><ul class="ans">
+<li>(1) <b>90個</b><span class="f">3 × 4 × 3 × 2 + 3 × 3 × 2</span></li>
+<li>(2) <b>30個</b><span class="f">2 × 3 × 2 + 3 × 3 × 2</span></li>
+</ul></details></div>
+<div class="q"><span class="no">類題②</span>6個の数字 1，2，3，4，5，6 から異なる3個を並べて3桁の自然数をつくるとき，次のような自然数は何個あるか。
+<ol><li>400 より大きい自然数</li><li>400 より大きい偶数</li></ol>
+<details><summary>答えを見る</summary><ul class="ans">
+<li>(1) <b>60個</b><span class="f">3 × 5 × 4</span></li>
+<li>(2) <b>28個</b><span class="f">2 × 2 × 4 + 1 × 3 × 4</span></li>
+</ul></details></div>
+<div class="q"><span class="no">類題③</span>5個の数字 1，2，3，4，5 から異なる4個を並べて4桁の自然数をつくるとき，次のような自然数は何個あるか。
+<ol><li>5 の倍数</li><li>4200 より大きい自然数</li></ol>
+<details><summary>答えを見る</summary><ul class="ans">
+<li>(1) <b>24個</b><span class="f">4 × 3 × 2</span></li>
+<li>(2) <b>42個</b><span class="f">4 × 3 × 2 + 3 × 3 × 2</span></li>
+</ul></details></div>
+<div class="q"><span class="no">類題④</span>6個の数字 1，2，3，4，5，6 から異なる4個を並べて4桁の自然数をつくるとき，次のような自然数は何個あるか。
+<ol><li>3500 より大きい自然数</li><li>5000 より大きい奇数</li></ol>
+<details><summary>答えを見る</summary><ul class="ans">
+<li>(1) <b>204個</b><span class="f">3 × 5 × 4 × 3 + 2 × 4 × 3</span></li>
+<li>(2) <b>60個</b><span class="f">2 × 4 × 3 + 3 × 4 × 3</span></li>
+</ul></details></div>
+<div class="q"><span class="no">類題⑤</span>5個の数字 1，2，3，4，5 から異なる3個を並べて3桁の自然数をつくるとき，次のような自然数は何個あるか。
+<ol><li>偶数</li><li>340 より小さい自然数</li></ol>
+<details><summary>答えを見る</summary><ul class="ans">
+<li>(1) <b>24個</b><span class="f">2 × 4 × 3</span></li>
+<li>(2) <b>30個</b><span class="f">2 × 4 × 3 + 2 × 3</span></li>
+</ul></details></div>
+<span class="top"><a href="#top">番号の一覧にもどる</a></span></section>
+<section id="2-10"><h2><span>2-10</span>0 をふくむ数字で整数を作る</h2>
+<div class="q"><span class="no">類題①</span>5個の数字 0，1，2，3，4 の中の異なる数字を使ってできる，次のような整数は何個あるか。
+<ol><li>3桁の整数</li><li>3桁の偶数</li><li>3桁の奇数</li></ol>
+<details><summary>答えを見る</summary><ul class="ans">
+<li>(1) <b>48個</b><span class="f">4 × 4 × 3</span></li>
+<li>(2) <b>30個</b><span class="f">4 × 3 + 2 × 3 × 3</span></li>
+<li>(3) <b>18個</b><span class="f">2 × 3 × 3</span></li>
+</ul></details></div>
+<div class="q"><span class="no">類題②</span>7個の数字 0，1，2，3，4，5，6 の中の異なる数字を使ってできる，次のような整数は何個あるか。
+<ol><li>4桁の整数</li><li>4桁の偶数</li></ol>
+<details><summary>答えを見る</summary><ul class="ans">
+<li>(1) <b>720個</b><span class="f">6 × 6 × 5 × 4</span></li>
+<li>(2) <b>420個</b><span class="f">6 × 5 × 4 + 3 × 5 × 5 × 4</span></li>
+</ul></details></div>
+<div class="q"><span class="no">類題③</span>6個の数字 0，1，2，3，4，5 の中の異なる数字を使ってできる，次のような整数は何個あるか。
+<ol><li>3桁の整数</li><li>3桁の 5 の倍数</li><li>3桁の 3 の倍数</li></ol>
+<details><summary>答えを見る</summary><ul class="ans">
+<li>(1) <b>100個</b><span class="f">5 × 5 × 4</span></li>
+<li>(2) <b>36個</b><span class="f">5 × 4 + 4 × 4</span></li>
+<li>(3) <b>40個</b></li>
+</ul></details></div>
+<div class="q"><span class="no">類題④</span>5個の数字 0，1，2，3，4 の中の異なる数字を使ってできる，次のような整数は何個あるか。
+<ol><li>4桁の整数</li><li>4桁の 4 の倍数</li></ol>
+<details><summary>答えを見る</summary><ul class="ans">
+<li>(1) <b>96個</b><span class="f">4 × 4 × 3 × 2</span></li>
+<li>(2) <b>30個</b><span class="f">3 × 3 × 2 + 3 × 2 × 2</span></li>
+</ul></details></div>
+<div class="q"><span class="no">類題⑤</span>6個の数字 0，1，2，3，4，5 の中の異なる数字を使ってできる，次のような整数は何個あるか。
+<ol><li>4桁の奇数</li><li>3200 より大きい4桁の整数</li></ol>
+<details><summary>答えを見る</summary><ul class="ans">
+<li>(1) <b>144個</b><span class="f">3 × 4 × 4 × 3</span></li>
+<li>(2) <b>156個</b><span class="f">2 × 5 × 4 × 3 + 3 × 4 × 3</span></li>
+</ul></details></div>
+<span class="top"><a href="#top">番号の一覧にもどる</a></span></section>
+<section id="2-11"><h2><span>2-11</span>辞書式（数字）</h2>
+<div class="q"><span class="no">類題①</span>5個の数字 1，2，3，4，5 すべてを並べてできる5桁の自然数を小さい方から順に並べたとき，次の問いに答えよ。
+<ol><li>50番目の数を求めよ。</li><li>34152 は何番目の数か。</li></ol>
+<details><summary>答えを見る</summary><ul class="ans">
+<li>(1) <b>31254</b></li>
+<li>(2) <b>62番目</b><span class="f">24 × 2 + 6 × 2 + 2</span></li>
+</ul></details></div>
+<div class="q"><span class="no">類題②</span>5個の数字 0，1，2，3，4 すべてを並べてできる5桁の自然数を小さい方から順に並べたとき，60番目の数を求めよ。
+<details><summary>答えを見る</summary><ul class="ans">
+<li><b>31420</b></li>
+</ul></details></div>
+<div class="q"><span class="no">類題③</span>6個の数字 1，2，3，4，5，6 すべてを並べてできる6桁の自然数を小さい方から順に並べたとき，次の問いに答えよ。
+<ol><li>200番目の数を求めよ。</li><li>321654 は何番目の数か。</li></ol>
+<details><summary>答えを見る</summary><ul class="ans">
+<li>(1) <b>253164</b></li>
+<li>(2) <b>270番目</b></li>
+</ul></details></div>
+<div class="q"><span class="no">類題④</span>6個の数字 0，1，2，3，4，5 すべてを並べてできる6桁の自然数を小さい方から順に並べたとき，300番目の数を求めよ。
+<details><summary>答えを見る</summary><ul class="ans">
+<li><b>321540</b></li>
+</ul></details></div>
+<div class="q"><span class="no">類題⑤</span>4個の数字 1，2，3，4 すべてを並べてできる4桁の自然数を小さい方から順に並べたとき，次の問いに答えよ。
+<ol><li>15番目の数を求めよ。</li><li>4132 は何番目の数か。</li></ol>
+<details><summary>答えを見る</summary><ul class="ans">
+<li>(1) <b>3214</b></li>
+<li>(2) <b>20番目</b><span class="f">6 × 3 + 2</span></li>
+</ul></details></div>
+<span class="top"><a href="#top">番号の一覧にもどる</a></span></section>
+<section id="2-12"><h2><span>2-12</span>辞書式（文字）</h2>
+<div class="q"><span class="no">類題①</span>MATH の4文字すべてを使ってできる文字列をアルファベット順に辞書式に並べるとき，次の問いに答えよ。
+<ol><li>10番目の文字列を求めよ。</li><li>MATH は何番目の文字列か。</li></ol>
+<details><summary>答えを見る</summary><ul class="ans">
+<li>(1) <b>HMTA</b></li>
+<li>(2) <b>14番目</b></li>
+</ul></details></div>
+<div class="q"><span class="no">類題②</span>STUDY の5文字すべてを使ってできる文字列をアルファベット順に辞書式に並べるとき，次の問いに答えよ。
+<ol><li>70番目の文字列を求めよ。</li><li>STUDY は何番目の文字列か。</li></ol>
+<details><summary>答えを見る</summary><ul class="ans">
+<li>(1) <b>TYSUD</b></li>
+<li>(2) <b>33番目</b></li>
+</ul></details></div>
+<div class="q"><span class="no">類題③</span>TOKEI の5文字すべてを使ってできる文字列をアルファベット順に辞書式に並べるとき，次の問いに答えよ。
+<ol><li>100番目の文字列を求めよ。</li><li>TOKEI は何番目の文字列か。</li></ol>
+<details><summary>答えを見る</summary><ul class="ans">
+<li>(1) <b>TEKOI</b></li>
+<li>(2) <b>119番目</b></li>
+</ul></details></div>
+<div class="q"><span class="no">類題④</span>ORANGE の6文字すべてを使ってできる文字列をアルファベット順に辞書式に並べるとき，次の問いに答えよ。
+<ol><li>250番目の文字列を求めよ。</li><li>ORANGE は何番目の文字列か。</li></ol>
+<details><summary>答えを見る</summary><ul class="ans">
+<li>(1) <b>GANORE</b></li>
+<li>(2) <b>582番目</b></li>
+</ul></details></div>
+<div class="q"><span class="no">類題⑤</span>FRIEND の6文字すべてを使ってできる文字列をアルファベット順に辞書式に並べるとき，次の問いに答えよ。
+<ol><li>500番目の文字列を求めよ。</li><li>FRIEND は何番目の文字列か。</li></ol>
+<details><summary>答えを見る</summary><ul class="ans">
+<li>(1) <b>NDREIF</b></li>
+<li>(2) <b>352番目</b></li>
+</ul></details></div>
+<span class="top"><a href="#top">番号の一覧にもどる</a></span></section>
+<section id="2-13"><h2><span>2-13</span>円順列（隣り合う・向かい合う）</h2>
+<div class="q"><span class="no">類題①</span>A，B，C，D，E，F の6人が輪の形に並ぶとき，次のような並び方は何通りあるか。
+<ol><li>何も制約しない。</li><li>A と B が隣り合う。</li><li>A と B が隣り合わない。</li></ol>
+<details><summary>答えを見る</summary><ul class="ans">
+<li>(1) <b>120通り</b><span class="f">5!</span></li>
+<li>(2) <b>48通り</b><span class="f">4! × 2!</span></li>
+<li>(3) <b>72通り</b><span class="f">120 − 48</span></li>
+</ul></details></div>
+<div class="q"><span class="no">類題②</span>A，B，C，D，E，F，G の7人が輪の形に並ぶとき，次のような並び方は何通りあるか。
+<ol><li>A と B が隣り合う。</li><li>A と B が隣り合わない。</li></ol>
+<details><summary>答えを見る</summary><ul class="ans">
+<li>(1) <b>240通り</b><span class="f">5! × 2!</span></li>
+<li>(2) <b>480通り</b><span class="f">6! − 240</span></li>
+</ul></details></div>
+<div class="q"><span class="no">類題③</span>A，B，C，D，E，F の6人が円卓に座るとき，次のような座り方は何通りあるか。
+<ol><li>A と B が向かい合う。</li><li>A と B が向かい合わない。</li></ol>
+<details><summary>答えを見る</summary><ul class="ans">
+<li>(1) <b>24通り</b><span class="f">4!</span></li>
+<li>(2) <b>96通り</b><span class="f">120 − 24</span></li>
+</ul></details></div>
+<div class="q"><span class="no">類題④</span>A，B，C，D，E の5人が輪の形に並ぶとき，次のような並び方は何通りあるか。
+<ol><li>A と B が隣り合う。</li><li>A の両隣が B と C である。</li></ol>
+<details><summary>答えを見る</summary><ul class="ans">
+<li>(1) <b>12通り</b><span class="f">3! × 2!</span></li>
+<li>(2) <b>4通り</b><span class="f">2! × 2!</span></li>
+</ul></details></div>
+<div class="q"><span class="no">類題⑤</span>A，B，C，D，E，F，G，H の8人が円卓に座るとき，次のような座り方は何通りあるか。
+<ol><li>A と B が向かい合う。</li><li>A，B，C の3人が続いて並ぶ。</li></ol>
+<details><summary>答えを見る</summary><ul class="ans">
+<li>(1) <b>720通り</b><span class="f">6!</span></li>
+<li>(2) <b>720通り</b><span class="f">5! × 3!</span></li>
+</ul></details></div>
+<span class="top"><a href="#top">番号の一覧にもどる</a></span></section>
+<section id="2-14"><h2><span>2-14</span>円順列（続いて並ぶ・交互）</h2>
+<div class="q"><span class="no">類題①</span>1から6までの番号札が1枚ずつあり，この6枚すべてを円形に並べるとき，次のような並び方の総数を求めよ。
+<ol><li>すべての奇数の札が続けて並ぶ。</li><li>奇数の札と偶数の札が交互に並ぶ。</li><li>奇数と偶数が交互に並び，かつ1の札と6の札が隣り合う。</li></ol>
+<details><summary>答えを見る</summary><ul class="ans">
+<li>(1) <b>36通り</b><span class="f">3! × 3!</span></li>
+<li>(2) <b>12通り</b><span class="f">2! × 3!</span></li>
+<li>(3) <b>8通り</b><span class="f">2 × 2! × 2!</span></li>
+</ul></details></div>
+<div class="q"><span class="no">類題②</span>男子3人，女子3人が円卓に座るとき，次のような座り方は何通りあるか。
+<ol><li>女子3人が続いて並ぶ。</li><li>男子と女子が交互に並ぶ。</li></ol>
+<details><summary>答えを見る</summary><ul class="ans">
+<li>(1) <b>36通り</b><span class="f">3! × 3!</span></li>
+<li>(2) <b>12通り</b><span class="f">2! × 3!</span></li>
+</ul></details></div>
+<div class="q"><span class="no">類題③</span>男子4人，女子4人が円卓に座るとき，次のような座り方は何通りあるか。
+<ol><li>男子4人が続いて並ぶ。</li><li>男子と女子が交互に並ぶ。</li></ol>
+<details><summary>答えを見る</summary><ul class="ans">
+<li>(1) <b>576通り</b><span class="f">4! × 4!</span></li>
+<li>(2) <b>144通り</b><span class="f">3! × 4!</span></li>
+</ul></details></div>
+<div class="q"><span class="no">類題④</span>1から10までの番号札が1枚ずつあり，この10枚すべてを円形に並べるとき，次のような並び方の総数を求めよ。
+<ol><li>すべての奇数の札が続けて並ぶ。</li><li>奇数の札と偶数の札が交互に並ぶ。</li><li>奇数と偶数が交互に並び，かつ1の札と10の札が隣り合う。</li></ol>
+<details><summary>答えを見る</summary><ul class="ans">
+<li>(1) <b>14400通り</b><span class="f">5! × 5!</span></li>
+<li>(2) <b>2880通り</b><span class="f">4! × 5!</span></li>
+<li>(3) <b>1152通り</b><span class="f">2 × 4! × 4!</span></li>
+</ul></details></div>
+<div class="q"><span class="no">類題⑤</span>大人2人，子ども4人が円卓に座るとき，次のような座り方は何通りあるか。
+<ol><li>大人2人が隣り合う。</li><li>大人2人が向かい合う。</li><li>大人2人が隣り合わない。</li></ol>
+<details><summary>答えを見る</summary><ul class="ans">
+<li>(1) <b>48通り</b><span class="f">4! × 2!</span></li>
+<li>(2) <b>24通り</b><span class="f">4!</span></li>
+<li>(3) <b>72通り</b><span class="f">120 − 48</span></li>
+</ul></details></div>
+<span class="top"><a href="#top">番号の一覧にもどる</a></span></section>
+<section id="2-15"><h2><span>2-15</span>じゅず順列・何人かを選んで円形に並べる</h2>
+<div class="q"><span class="no">類題①</span>異なる色の玉6個を輪にしてブレスレットを作る。玉の並び方の異なるものは何通りできるか。
+<details><summary>答えを見る</summary><ul class="ans">
+<li><b>60通り</b><span class="f">5! ÷ 2</span></li>
+</ul></details></div>
+<div class="q"><span class="no">類題②</span>6人から4人を選んで円卓に座らせる方法は何通りあるか。
+<details><summary>答えを見る</summary><ul class="ans">
+<li><b>90通り</b><span class="f">6 × 5 × 4 × 3 ÷ 4</span></li>
+</ul></details></div>
+<div class="q"><span class="no">類題③</span>異なる色の玉5個をつないで首飾りを作る。玉の並び方の異なるものは何通りできるか。
+<details><summary>答えを見る</summary><ul class="ans">
+<li><b>12通り</b><span class="f">4! ÷ 2</span></li>
+</ul></details></div>
+<div class="q"><span class="no">類題④</span>8人から3人を選んで円卓に座らせる方法は何通りあるか。
+<details><summary>答えを見る</summary><ul class="ans">
+<li><b>112通り</b><span class="f">8 × 7 × 6 ÷ 3</span></li>
+</ul></details></div>
+<div class="q"><span class="no">類題⑤</span>異なる色の玉7個から5個を選び，輪にしてブレスレットを作る。何通りできるか。
+<details><summary>答えを見る</summary><ul class="ans">
+<li><b>252通り</b><span class="f">7 × 6 × 5 × 4 × 3 ÷ 5 ÷ 2</span></li>
+</ul></details></div>
+<span class="top"><a href="#top">番号の一覧にもどる</a></span></section>
+<section id="2-16"><h2><span>2-16</span>立体の塗り分け</h2>
+<div class="q"><span class="no">類題①</span>正四角錐の各面を異なる5色すべてを使って塗る方法は何通りあるか。ただし，回転させて一致する塗り方は同じとみなす。
+<details><summary>答えを見る</summary><ul class="ans">
+<li><b>30通り</b><span class="f">5 × 3!</span></li>
+</ul></details></div>
+<div class="q"><span class="no">類題②</span>正六角錐の各面を異なる7色すべてを使って塗る方法は何通りあるか。ただし，回転させて一致する塗り方は同じとみなす。
+<details><summary>答えを見る</summary><ul class="ans">
+<li><b>840通り</b><span class="f">7 × 5!</span></li>
+</ul></details></div>
+<div class="q"><span class="no">類題③</span>正五角柱の各面を異なる7色すべてを使って塗る方法は何通りあるか。ただし，回転させて一致する塗り方は同じとみなす。
+<details><summary>答えを見る</summary><ul class="ans">
+<li><b>504通り</b><span class="f">7 × 6 × 4! ÷ 2</span></li>
+</ul></details></div>
+<div class="q"><span class="no">類題④</span>底面が正方形で，側面が正方形でない長方形である直方体の各面を，異なる6色すべてを使って塗る方法は何通りあるか。ただし，回転させて一致する塗り方は同じとみなす。
+<details><summary>答えを見る</summary><ul class="ans">
+<li><b>90通り</b><span class="f">6 × 5 × 3! ÷ 2</span></li>
+</ul></details></div>
+<div class="q"><span class="no">類題⑤</span>正四面体の各面を異なる4色すべてを使って塗る方法は何通りあるか。ただし，回転させて一致する塗り方は同じとみなす。
+<details><summary>答えを見る</summary><ul class="ans">
+<li><b>2通り</b><span class="f">2!</span></li>
+</ul></details></div>
+<span class="top"><a href="#top">番号の一覧にもどる</a></span></section>
+</main><footer>中2幾何 冬休み 復習問題集「場合の数と順列」</footer></body></html>
